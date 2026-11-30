@@ -1,11 +1,45 @@
 const state = { tasks: [], filter: "all", query: "" };
 
+const THEME_KEY = "taskflow-theme";
+
+function getPreferredTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    /* localStorage indisponible */
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(theme, persist = true) {
+  const next = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    const isDark = next === "dark";
+    toggle.setAttribute("aria-label", isDark ? "Passer en mode clair" : "Passer en mode sombre");
+    toggle.title = isDark ? "Passer en mode clair" : "Passer en mode sombre";
+    toggle.setAttribute("aria-pressed", String(isDark));
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+applyTheme(getPreferredTheme(), false);
+
 const elements = {
   form: document.getElementById("task-form"),
   list: document.getElementById("task-list"),
   filters: document.getElementById("filters"),
   search: document.getElementById("search"),
   clearCompleted: document.getElementById("clear-completed"),
+  themeToggle: document.getElementById("theme-toggle"),
   emptyState: document.getElementById("empty-state"),
   emptyMessage: document.getElementById("empty-message"),
   stats: {
@@ -304,6 +338,11 @@ elements.editForm.addEventListener("submit", async (event) => {
   } catch (error) {
     showToast(error.message, true);
   }
+});
+
+elements.themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  applyTheme(current === "dark" ? "light" : "dark");
 });
 
 elements.clearCompleted.addEventListener("click", async () => {

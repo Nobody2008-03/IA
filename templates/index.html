@@ -3,6 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("taskflow-theme");
+          const theme = saved === "light" || saved === "dark"
+            ? saved
+            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
     <title>TaskFlow — Gestion de tâches</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,10 +41,16 @@
             <p class="tagline">Organise tes idées, termine tes tâches.</p>
           </div>
         </div>
-        <div class="stats" id="stats" aria-label="Statistiques des tâches">
-          <div class="stat stat-total"><strong id="stat-total">0</strong><span>au total</span></div>
-          <div class="stat stat-active"><strong id="stat-active">0</strong><span>en cours</span></div>
-          <div class="stat stat-done"><strong id="stat-completed">0</strong><span>terminées</span></div>
+        <div class="header-actions">
+          <div class="stats" id="stats" aria-label="Statistiques des tâches">
+            <div class="stat stat-total"><strong id="stat-total">0</strong><span>au total</span></div>
+            <div class="stat stat-active"><strong id="stat-active">0</strong><span>en cours</span></div>
+            <div class="stat stat-done"><strong id="stat-completed">0</strong><span>terminées</span></div>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Passer en mode sombre" title="Passer en mode sombre">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.79z"/></svg>
+          </button>
         </div>
       </header>
 
