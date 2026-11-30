@@ -87,22 +87,6 @@ ce qu'il a produit et ce que j'ai vérifié ou corrigé moi-même.
 
 ---
 
-## État du dépôt
-
-- Branche `main`. Commits : `3096bca` (initial), `ec94def` (squelette), `9c18e0b` (backend),
-  `4212154` (frontend), `994df0a` (validation), `1c6a175` (tests), puis ce commit (README + journal).
-- Le push vers `origin/main` est effectué juste après ce commit.
-
-## Checklist de relecture finale
-
-- [x] Tests API exécutés : `python -m unittest discover -s tests -t .` → 9/9 OK.
-- [x] Tests vérifiés par casse volontaire (2, 2 et 1 échecs attendus).
-- [x] Rendu local vérifié sur `http://localhost:5000` (ajout, cochage, filtre, aucune erreur console).
-- [x] Aucun secret ni donnée réelle dans le code.
-- [ ] Relire le `git diff` des modifications non commitées.
-- [x] Commiter les étapes 5, 6 et 7 (et ce journal).
-- [ ] Arrêter le serveur Flask et, si besoin, supprimer les tâches d'exemple.
-
 ## Sécurité
 
 Aucun secret, mot de passe ni donnée réelle dans le code ni dans les prompts.
