@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskFlow — Gestion de tâches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="background-glow" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <div>
+            <h1>TaskFlow</h1>
+            <p>Organise tes idées, termine tes tâches.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats" aria-label="Statistiques des tâches">
+          <div class="stat"><strong id="stat-total">0</strong><span>au total</span></div>
+          <div class="stat"><strong id="stat-active">0</strong><span>en cours</span></div>
+          <div class="stat"><strong id="stat-completed">0</strong><span>terminées</span></div>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel composer" aria-labelledby="composer-title">
+          <h2 id="composer-title" class="section-title">Nouvelle tâche</h2>
+          <form id="task-form" autocomplete="off">
+            <div class="form-row">
+              <label class="field field-grow">
+                <span>Titre <em>*</em></span>
+                <input
+                  id="title"
+                  name="title"
+                  type="text"
+                  maxlength="200"
+                  placeholder="Ex. : Préparer la présentation"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span>Priorité</span>
+                <select id="priority" name="priority">
+                  <option value="low">Basse</option>
+                  <option value="medium" selected>Moyenne</option>
+                  <option value="high">Haute</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Échéance</span>
+                <input id="due_date" name="due_date" type="date" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field field-grow">
+                <span>Description <small>(facultatif)</small></span>
+                <input
+                  id="description"
+                  name="description"
+                  type="text"
+                  maxlength="1000"
+                  placeholder="Ajoute quelques détails…"
+                />
+              </label>
+              <button class="btn btn-primary" type="submit">Ajouter la tâche</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel board" aria-labelledby="board-title">
+          <div class="board-header">
+            <h2 id="board-title" class="section-title">Mes tâches</h2>
+            <div class="toolbar">
+              <div class="filters" id="filters" role="group" aria-label="Filtrer les tâches">
+                <button class="filter is-active" type="button" data-filter="all">Toutes</button>
+                <button class="filter" type="button" data-filter="active">En cours</button>
+                <button class="filter" type="button" data-filter="completed">Terminées</button>
+              </div>
+              <input
+                id="search"
+                class="search"
+                type="search"
+                placeholder="Rechercher…"
+                aria-label="Rechercher une tâche"
+              />
+              <button id="clear-completed" class="btn btn-ghost" type="button">
+                Effacer terminées
+              </button>
+            </div>
+          </div>
+
+          <ul id="task-list" class="task-list"></ul>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <p id="empty-message">Aucune tâche pour le moment.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>TaskFlow · Flask + SQLite · HTML / CSS / JavaScript</footer>
+    </div>
+
+    <dialog id="edit-dialog" class="dialog">
+      <form id="edit-form" method="dialog">
+        <h2>Modifier la tâche</h2>
+        <label class="field">
+          <span>Titre</span>
+          <input id="edit-title" type="text" maxlength="200" required />
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <input id="edit-description" type="text" maxlength="1000" />
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>Priorité</span>
+            <select id="edit-priority">
+              <option value="low">Basse</option>
+              <option value="medium">Moyenne</option>
+              <option value="high">Haute</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Échéance</span>
+            <input id="edit-due-date" type="date" />
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn btn-ghost" type="button" id="edit-cancel">Annuler</button>
+          <button class="btn btn-primary" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
