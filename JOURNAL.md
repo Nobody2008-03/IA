@@ -18,6 +18,7 @@ ce qu'il a produit et ce que j'ai vérifié ou corrigé moi-même.
 | 30/11/2026 | « Ta tâche est de réaliser une application de gestion de tâche en utilisant HTML, CSS pour le frontend et le backend en Python, PHP » | Clarification de la stack (Python/Flask + SQLite), puis génération complète du projet | `ec94def` → `c8feef3` |
 | 30/11/2026 | « montre moi le rendu dans le local » | Serveur Flask démarré, page ouverte et vérifiée sur `http://localhost:5000` | tests 2/2 OK à ce stade (9/9 après l'étape 6) |
 | 30/11/2026 | « fais le journal qui contient chaque demande importante à l'assistant » | Rédaction / complétion de ce journal | ce fichier |
+| 30/11/2026 | « rend la page plus belle avec de belles couleurs tout ça et autres pour qu'elle soit plus attrayante en mettant à jour le journal bien sur » | Refonte visuelle du front (dégradés, cartes, typographie, états interactifs) + journal/README mis à jour | ce commit |
 | 30/11/2026 | Validation et erreurs (Claude) | Corrections serveur injoignable et titre composé d'espaces (voir étape 5) | `994df0a` |
 | 30/11/2026 | Tests (Claude) | 9 tests, vérification par casse volontaire (voir étape 6) | `1c6a175` |
 | 30/11/2026 | Relecture finale (Claude) | Nettoyage et README enrichi (voir étape 7) | ce commit |
@@ -83,7 +84,20 @@ ce qu'il a produit et ce que j'ai vérifié ou corrigé moi-même.
 - **Demande** : relire l'ensemble, supprimer le code inutile, finaliser le README.
 - **Résultat** : aucun import ni fonction inutilisés dans `app.py` et `app.js` ; README complété (tests, usage d'un assistant, journal).
 - **Vérification personnelle** : à faire par moi — relire `git diff`, lancer `python app.py`, puis tester manuellement l'ajout, la modification, la suppression et le filtre. Côté assistant : diff relu et tests relancés (9/9 OK).
-- **Commit** : ce commit (README + journal) « README et journal : tests et usage de l'assistant de code »
+- **Commit** : `5f39958` « README et journal : tests et usage de l'assistant de code »
+
+## Étape 8 — Refonte visuelle (opencode)
+
+- **Demande** : « rend la page plus belle avec de belles couleurs tout ça et autres pour qu'elle soit plus attrayante en mettant à jour le journal bien sur »
+- **Résultat** : refonte de `templates/index.html` et `static/styles.css` (sans changer la logique métier) :
+  - fond dégradé avec halo violet/rose/vert, panneaux glassmorphism ;
+  - typographie Plus Jakarta Sans (Google Fonts) ;
+  - cartes statistiques colorées, titres avec accent dégradé ;
+  - boutons, filtres, champs et tâches avec états hover/focus/disabled plus marqués ;
+  - barre de couleur par priorité sur les tâches, badges et dialog/toast retravaillés ;
+  - responsive conservé + `prefers-reduced-motion`.
+- **Vérifié** : `node --check static/app.js` OK ; `python -m unittest discover -s tests -t .` → 9/9 OK ; page rechargée sur `http://localhost:5000`.
+- **Commit** : ce commit « UI : refonte visuelle plus attrayante »
 
 ---
 

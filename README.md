@@ -92,6 +92,12 @@ Ils ont été vérifiés en cassant volontairement le code (voir `JOURNAL.md`).
 Le projet a été réalisé avec l'aide d'assistants de code (opencode puis Claude). Chaque demande importante,
 ce qui a été généré et ce qui a été relu ou corrigé sont consignés dans [`JOURNAL.md`](JOURNAL.md).
 
+## Design
+
+L'interface a été retravaillée pour être plus attrayante : fond en dégradés colorés, panneaux avec effet
+glassmorphism, typographie Plus Jakarta Sans, cartes statistiques colorées, badges de priorité, états
+interactifs soignés et mise en page responsive.
+
 ## Stack technique
 
 - **Backend** : Python, Flask, sqlite3 (bibliothèque standard)
