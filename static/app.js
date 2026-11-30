@@ -27,10 +27,16 @@ const PRIORITY_LABELS = { low: "basse", medium: "moyenne", high: "haute" };
 let toastTimer;
 
 async function api(path, options = {}) {
-  const response = await fetch(`/api${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
+  let response;
+  try {
+    response = await fetch(`/api${path}`, {
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+  } catch {
+    // fetch lève une exception quand le serveur est injoignable (éteint, réseau coupé)
+    throw new Error("Serveur injoignable. Vérifiez qu'il est bien démarré.");
+  }
 
   let payload = null;
   try {
@@ -202,6 +208,12 @@ elements.form.addEventListener("submit", async (event) => {
     due_date: document.getElementById("due_date").value,
   };
 
+  // Validation côté client : un titre vide ou fait uniquement d'espaces est refusé
+  if (!payload.title.trim()) {
+    showToast("Le titre est obligatoire.", true);
+    return;
+  }
+
   try {
     await api("/tasks", {
       method: "POST",
@@ -275,6 +287,11 @@ elements.editForm.addEventListener("submit", async (event) => {
     priority: elements.editPriority.value,
     due_date: elements.editDueDate.value,
   };
+
+  if (!payload.title.trim()) {
+    showToast("Le titre est obligatoire.", true);
+    return;
+  }
 
   try {
     await api(`/tasks/${id}`, {

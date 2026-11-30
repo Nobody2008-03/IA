@@ -69,7 +69,7 @@ def error_response(message: str, status: int = 400):
 
 
 def validate_task(data, partial: bool = False):
-    """Valide unpayload JSON et renvoie (valeurs, erreur)."""
+    """Valide un payload JSON et renvoie (valeurs, erreur)."""
     if not isinstance(data, dict):
         return None, "Le corps de la requête doit être un objet JSON."
 
