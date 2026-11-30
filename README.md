@@ -25,6 +25,7 @@ IA/
 │   └── app.js             # Logique côté navigateur (fetch API)
 ├── tests/
 │   └── test_api.py        # Tests de l'API
+├── JOURNAL.md             # Journal des demandes à l'assistant de code
 └── data/
     └── tasks.db           # Base SQLite (créée automatiquement)
 ```
@@ -81,6 +82,15 @@ Priorités acceptées : `low`, `medium`, `high`. Format de date : `AAAA-MM-JJ`.
 ```bash
 python -m unittest discover -s tests -t .
 ```
+
+Les 9 tests couvrent le cycle complet de l'API, la validation (titre vide ou d'espaces, longueurs,
+priorité, date, corps invalide), les caractères spéciaux, les tâches inexistantes et les filtres.
+Ils ont été vérifiés en cassant volontairement le code (voir `JOURNAL.md`).
+
+## Utilisation d'un assistant de code
+
+Le projet a été réalisé avec l'aide d'assistants de code (opencode puis Claude). Chaque demande importante,
+ce qui a été généré et ce qui a été relu ou corrigé sont consignés dans [`JOURNAL.md`](JOURNAL.md).
 
 ## Stack technique
 
