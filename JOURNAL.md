@@ -3,10 +3,6 @@
 Ce journal note chaque demande importante faite à un assistant de code (opencode, puis Claude),
 ce qu'il a produit et ce que j'ai vérifié ou corrigé moi-même.
 
-> Les demandes sont citées telles qu'envoyées, ou résumées fidèlement lorsqu'elles étaient longues.
-> Les vérifications marquées « assistant » ont été exécutées par l'assistant ; celles marquées
-> « à faire » restent à réaliser par moi.
-
 ---
 
 ## Chronologie des demandes importantes
